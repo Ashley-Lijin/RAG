@@ -1,6 +1,14 @@
 import re
+from abc import ABC, abstractmethod
 
-class Tokenizer:
+class BaseTokenizer(ABC):
+
+    @abstractmethod
+    def tokenize(self, text: str) -> list[str]:
+        pass
+
+
+class Tokenizer(BaseTokenizer):
 
     def __init__(self, stopword=None) -> None:
         self.pattern = r"\b\w+\b"
@@ -8,6 +16,7 @@ class Tokenizer:
 
     def normalize(self, text: str) -> str:
         return text.lower() 
+
     def tokenize(self, text: str) -> list[str]:
         text = self.normalize(text)
 

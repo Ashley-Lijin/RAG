@@ -1,24 +1,26 @@
 import os
+
 from dotenv import load_dotenv
+
+from bm25 import BM25, InvertedIndex
+from data_loader import DataLoader
 from tokenizer import Tokenizer
 
-from data_loader import DataLoader
-import tokenizer
 
-load_dotenv()
-data_path = os.getenv("DATA_PATH")
-if not data_path:
-    raise SystemExit("DATA_PATH is not set")
+def main():
+    load_dotenv()
 
-Data = DataLoader(data_path, "*.md")
+    PATH = os.getenv("DATA_PATH")
+    files = list(DataLoader(PATH, "*.md").get_files())
 
-t = Tokenizer()
+    index = InvertedIndex(Tokenizer())
 
-files = Data.get_files()
+    for file in files:
+        index.add_document(file.read_text())
 
-for file in files:
-    content = file.read_text()
-    token = t.tokenize(content)
-    print(f"File Name -> {file.name}, \t len of content -> {len(content)}, \t len of token -> {len(token)}")
+    for doc_id, score in BM25(index).search("python"):
+        print(f"{score:.4f} {files[doc_id].name}")
 
 
+if __name__ == "__main__":
+    main()
