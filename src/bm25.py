@@ -2,7 +2,7 @@ from collections import Counter, defaultdict
 from heapq import nsmallest
 from math import isfinite, log1p
 
-from tokenizer import BaseTokenizer
+from .tokenizer import BaseTokenizer
 
 
 class InvertedIndex:

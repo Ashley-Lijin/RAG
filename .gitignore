@@ -1,2 +1,39 @@
+# Local configuration
 .env
+.env.*
+!.env.example
+
+# Project instructions kept out of the repo
 AGENTS.md
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Bytecode and tool caches
+__pycache__/
+*.py[cod]
+*$py.class
+.uv-cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Coverage reports
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Editors and OS files
+.idea/
+.vscode/
+*.swp
+.DS_Store

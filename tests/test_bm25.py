@@ -1,8 +1,8 @@
 import math
 import unittest
 
-from bm25 import BM25, InvertedIndex
-from tokenizer import Tokenizer
+from src.bm25 import BM25, InvertedIndex
+from src.tokenizer import Tokenizer
 
 
 class BM25Tests(unittest.TestCase):
